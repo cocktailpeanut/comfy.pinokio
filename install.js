@@ -15,7 +15,8 @@ module.exports = {
         venv: "env",
         path: "app",
         message: [
-          "uv pip install -r requirements.txt",
+          // Let torch.js install the CUDA wheels and their dependencies together.
+          "uv pip install -r requirements.txt{{gpu === 'nvidia' && platform === 'linux' && /^sm_(86|89|90|120)$/.test(gpu_target) ? ' --excludes ../torch-excludes.txt' : ''}}",
           "uv pip install -r manager_requirements.txt",
           "uv pip install -U bitsandbytes --no-deps",
           "uv pip install matrix-nio"
